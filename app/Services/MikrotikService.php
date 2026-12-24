@@ -80,4 +80,29 @@ class MikrotikService
     {
         return $this->get('/system/health/print')[0] ?? [];
     }
+
+    public function GetHotspotsProfile()
+    {
+        return $this->get('/ip/hotspot/user/profile/print')[0] ?? [];
+    }
+
+    public function GetHotspotUser()
+    {
+        return $this->get('/ip/hotspot/user/print')[0] ?? [];
+    }
+
+    public function GetPPPProfile()
+    {
+        return $this->get('/ppp/profile/print')[0] ?? [];
+    }
+
+    public function GetPPPSecret()
+    {
+        return $this->get('/ppp/secret/print')[0] ?? [];
+    }
+
+    public function GetPPPActive()
+    {
+        return $this->get('/ppp/active/print')[0] ?? [];
+    }
 }
