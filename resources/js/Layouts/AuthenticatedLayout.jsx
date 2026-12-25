@@ -62,7 +62,8 @@ const navigation = [
         title: "HOTSPOT MANAGEMENT",
         items: [
             { label: "Hotspot Users", icon: Wifi },
-            { label: "Vouchers", icon: Ticket },
+            { label: "Vouchers", icon: Ticket, route: "admin.hotspot.profile.index",
+                available: true, },
         ],
     },
     {
@@ -374,7 +375,7 @@ export default function AuthenticatedLayout({
                 )}
 
                 {/* Page Content */}
-                <main className="p-4 sm:p-6 lg:p-8">
+                <main>
                     {children}
                 </main>
             </div>
