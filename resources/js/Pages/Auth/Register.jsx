@@ -189,8 +189,17 @@ export default function Register() {
                         >
                             {processing ? 'Creating account...' : 'Create account'}
                         </Button>
-
                     </form>
+
+                    <p className="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-500">
+                        Sudah punya akun?{" "}
+                        <Link
+                            href={route('login')}
+                            className="font-semibold text-emerald-600 transition hover:text-emerald-700"
+                        >
+                            Masuk
+                        </Link>
+                    </p>
                 </CardContent>
             </Card>
         </GuestLayout>

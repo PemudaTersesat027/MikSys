@@ -10,16 +10,16 @@ use Inertia\Inertia;
 
 class RouterController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return Inertia::render("Admin/RouterPage", [
-            "routers" => Router::latest()->get([
-                "id",
-                "name",
-                "host",
-                "username",
-                "port",
-                "created_at",
+        return Inertia::render('Admin/RouterPage', [
+            'routers' => $request->user()->routers()->latest()->get([
+                'id',
+                'name',
+                'host',
+                'username',
+                'port',
+                'created_at',
             ]),
         ]);
     }
@@ -27,49 +27,52 @@ class RouterController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            "name" => ["required", "string", "max:100"],
-            "host" => ["required", "string", "max:255"],
-            "username" => ["required", "string", "max:100"],
-            "password" => ["required", "string"],
-            "port" => ["required", "integer", "between:1,65535"],
+            'name' => ['required', 'string', 'max:100'],
+            'host' => ['required', 'string', 'max:255'],
+            'username' => ['required', 'string', 'max:100'],
+            'password' => ['required', 'string'],
+            'port' => ['required', 'integer', 'between:1,65535'],
         ]);
 
-        $validated["password"] = Crypt::encryptString(
-            $validated["password"]
+        $validated['password'] = Crypt::encryptString(
+            $validated['password']
         );
 
-        Router::create($validated);
+        $request->user()->routers()->create($validated);
 
-        return back()->with("success", "Router berhasil ditambahkan.");
+        return back()->with('success', 'Router berhasil ditambahkan.');
     }
 
     public function update(Request $request, Router $router)
     {
+        $router = $request->user()->routers()->findOrFail($router->getKey());
+
         $validated = $request->validate([
-            "name" => ["required", "string", "max:100"],
-            "host" => ["required", "string", "max:255"],
-            "username" => ["required", "string", "max:100"],
-            "password" => ["nullable", "string"],
-            "port" => ["required", "integer", "between:1,65535"],
+            'name' => ['required', 'string', 'max:100'],
+            'host' => ['required', 'string', 'max:255'],
+            'username' => ['required', 'string', 'max:100'],
+            'password' => ['nullable', 'string'],
+            'port' => ['required', 'integer', 'between:1,65535'],
         ]);
 
-        if (!empty($validated["password"])) {
-            $validated["password"] = Crypt::encryptString(
-                $validated["password"]
+        if (! empty($validated['password'])) {
+            $validated['password'] = Crypt::encryptString(
+                $validated['password']
             );
         } else {
-            unset($validated["password"]);
+            unset($validated['password']);
         }
 
         $router->update($validated);
 
-        return back()->with("success", "Router berhasil diperbarui.");
+        return back()->with('success', 'Router berhasil diperbarui.');
     }
 
-    public function destroy(Router $router)
+    public function destroy(Request $request, Router $router)
     {
+        $router = $request->user()->routers()->findOrFail($router->getKey());
         $router->delete();
 
-        return back()->with("success", "Router berhasil dihapus.");
+        return back()->with('success', 'Router berhasil dihapus.');
     }
 }

@@ -8,16 +8,14 @@ use App\Services\MikrotikService;
 
 class MikrotikController extends Controller
 {
-    protected function service(): MikrotikService
+    protected function service(Router $router): MikrotikService
     {
-        return new MikrotikService(
-            Router::firstOrFail()
-        );
+        return new MikrotikService($router);
     }
 
-    public function GetSystemResource(): array
+    public function GetSystemResource(Router $router): array
     {
-        $resource = $this->service()->GetSystemResource();
+        $resource = $this->service($router)->GetSystemResource();
 
         return [
             'uptime' => $resource['uptime'] ?? null,
@@ -36,9 +34,9 @@ class MikrotikController extends Controller
         ];
     }
 
-    public function GetSystemHealth(): array
+    public function GetSystemHealth(Router $router): array
     {
-        $health = $this->service()->GetSystemHealth();
+        $health = $this->service($router)->GetSystemHealth();
 
         return [
             'temp' => $health['value'] ?? null,

@@ -81,6 +81,40 @@ class MikrotikService
         return $this->get('/system/health/print')[0] ?? [];
     }
 
+    public function GetInterfaces(): array
+    {
+        $interfaces = $this->get('/interface/print');
+        $this->throwIfApiFailed($interfaces);
+
+        return array_values(array_map(
+            static fn (array $interface): array => [
+                'name' => (string) ($interface['name'] ?? ''),
+                'type' => (string) ($interface['type'] ?? 'unknown'),
+                'running' => ($interface['running'] ?? 'false') === 'true',
+                'disabled' => ($interface['disabled'] ?? 'false') === 'true',
+            ],
+            array_filter($interfaces, static fn (array $interface): bool => isset($interface['name']))
+        ));
+    }
+
+    public function GetInterfaceTraffic(string $interface): array
+    {
+        $traffic = $this->query(new Query('/interface/monitor-traffic', [
+            '=interface='.$interface,
+            '=once=',
+        ]));
+        $this->throwIfApiFailed($traffic);
+
+        $traffic = $traffic[0] ?? [];
+
+        return [
+            'rx_bps' => (int) ($traffic['rx-bits-per-second'] ?? 0),
+            'tx_bps' => (int) ($traffic['tx-bits-per-second'] ?? 0),
+            'rx_pps' => (int) ($traffic['rx-packets-per-second'] ?? 0),
+            'tx_pps' => (int) ($traffic['tx-packets-per-second'] ?? 0),
+        ];
+    }
+
     public function GetHotspotsProfile()
     {
         return $this->get('/ip/hotspot/user/profile/print')[0] ?? [];
@@ -104,5 +138,12 @@ class MikrotikService
     public function GetPPPActive()
     {
         return $this->get('/ppp/active/print')[0] ?? [];
+    }
+
+    private function throwIfApiFailed(array $response): void
+    {
+        if (isset($response['after']['message'])) {
+            throw new RuntimeException('MikroTik API error: '.$response['after']['message']);
+        }
     }
 }

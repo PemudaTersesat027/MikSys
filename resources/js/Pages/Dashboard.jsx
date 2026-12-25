@@ -43,7 +43,7 @@ function Section({ title, icon: Icon, children, className = "" }) {
     );
 }
 
-export default function Dashboard({ resource = {}, health = {} }) {
+export default function Dashboard({ resource = {}, health = {}, connectionError = null }) {
     const totalMemory = Number(resource.total_memory ?? 0);
     const freeMemory = Number(resource.free_memory ?? 0);
     const usedMemory = Math.max(totalMemory - freeMemory, 0);
@@ -59,7 +59,7 @@ export default function Dashboard({ resource = {}, health = {} }) {
                 preserveState: true,
                 preserveScroll: true,
             });
-        }, 500);
+        }, 30000);
 
         return () => clearInterval(interval);
     }, []);
@@ -69,6 +69,11 @@ export default function Dashboard({ resource = {}, health = {} }) {
             <Head title="Dashboard" />
 
             <div className="space-y-5 p-4 md:p-6">
+                {connectionError && (
+                    <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                        {connectionError}
+                    </div>
+                )}
                 {/* Header */}
                 <div className="flex items-center justify-between">
                     <div>
