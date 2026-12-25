@@ -83,12 +83,12 @@ class MikrotikService
 
     public function GetHotspotsProfile()
     {
-        return $this->get('/ip/hotspot/user/profile/print')[0] ?? [];
+        return $this->get('/ip/hotspot/user/profile/print') ?? [];
     }
 
     public function GetHotspotUser()
     {
-        return $this->get('/ip/hotspot/user/print')[0] ?? [];
+        return $this->get('/ip/hotspot/user/print') ?? [];
     }
 
     public function GetPPPProfile()

@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from "react";
 import { Link, router, usePage } from "@inertiajs/react";
 import {
@@ -61,8 +60,18 @@ const navigation = [
     {
         title: "HOTSPOT MANAGEMENT",
         items: [
-            { label: "Hotspot Users", icon: Wifi },
-            { label: "Vouchers", icon: Ticket },
+            {
+                label: "Hotspot Users",
+                icon: Wifi,
+                route: "admin.hotspot.user.index",
+                available: true,
+            },
+            {
+                label: "Vouchers",
+                icon: Ticket,
+                route: "admin.hotspot.profile.index",
+                available: true,
+            },
         ],
     },
     {
@@ -75,10 +84,7 @@ const navigation = [
     },
 ];
 
-export default function AuthenticatedLayout({
-    header,
-    children,
-}) {
+export default function AuthenticatedLayout({ header, children }) {
     const { auth } = usePage().props;
     const user = auth?.user;
 
@@ -87,20 +93,18 @@ export default function AuthenticatedLayout({
 
     const profileRef = useRef(null);
 
-    const initials = user?.name
-        ?.split(" ")
-        .map((word) => word[0])
-        .slice(0, 2)
-        .join("")
-        .toUpperCase() || "U";
+    const initials =
+        user?.name
+            ?.split(" ")
+            .map((word) => word[0])
+            .slice(0, 2)
+            .join("")
+            .toUpperCase() || "U";
 
     const isActive = (routeName) => {
         if (!routeName || typeof route !== "function") return false;
 
-        return (
-            route().current(routeName) ||
-            route().current(`${routeName}.*`)
-        );
+        return route().current(routeName) || route().current(`${routeName}.*`);
     };
 
     useEffect(() => {
@@ -137,7 +141,6 @@ export default function AuthenticatedLayout({
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-800">
-
             {/* Mobile Overlay */}
             {sidebarOpen && (
                 <div
@@ -168,7 +171,6 @@ export default function AuthenticatedLayout({
                             alt="MikSys"
                             className="size-48 shrink-0 object-contain"
                         />
-
                     </Link>
 
                     <button
@@ -209,7 +211,9 @@ export default function AuthenticatedLayout({
                                             <Link
                                                 key={item.label}
                                                 href={route(item.route)}
-                                                onClick={() => setSidebarOpen(false)}
+                                                onClick={() =>
+                                                    setSidebarOpen(false)
+                                                }
                                                 className={className}
                                             >
                                                 <Icon size={18} />
@@ -268,10 +272,8 @@ export default function AuthenticatedLayout({
 
             {/* Main Content */}
             <div className="min-h-screen lg:pl-64">
-
                 {/* Topbar */}
                 <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
-
                     <div className="flex items-center gap-4">
                         <button
                             type="button"
@@ -293,14 +295,15 @@ export default function AuthenticatedLayout({
                     </div>
 
                     <div className="flex items-center gap-2 sm:gap-4">
-
                         <div className="mx-1 hidden h-8 w-px bg-slate-200 sm:block" />
 
                         {/* Profile Dropdown */}
                         <div className="relative" ref={profileRef}>
                             <button
                                 type="button"
-                                onClick={() => setProfileOpen((value) => !value)}
+                                onClick={() =>
+                                    setProfileOpen((value) => !value)
+                                }
                                 aria-expanded={profileOpen}
                                 className="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-slate-50 sm:gap-3"
                             >
@@ -341,8 +344,12 @@ export default function AuthenticatedLayout({
                                             type="button"
                                             onClick={() => {
                                                 setProfileOpen(false);
-                                                if (route().has("profile.edit")) {
-                                                    router.visit(route("profile.edit"));
+                                                if (
+                                                    route().has("profile.edit")
+                                                ) {
+                                                    router.visit(
+                                                        route("profile.edit"),
+                                                    );
                                                 }
                                             }}
                                             className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 transition hover:bg-slate-50"
@@ -374,9 +381,7 @@ export default function AuthenticatedLayout({
                 )}
 
                 {/* Page Content */}
-                <main className="p-4 sm:p-6 lg:p-8">
-                    {children}
-                </main>
+                <main>{children}</main>
             </div>
         </div>
     );

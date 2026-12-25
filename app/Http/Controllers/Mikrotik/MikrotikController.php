@@ -45,4 +45,15 @@ class MikrotikController extends Controller
             'unit' => $health['type'] ?? 'C',
         ];
     }
+
+    public function GetHotspotProfile(): array
+    {
+        return $this->service()->GetHotspotsProfile();
+
+    }
+
+    public function GetHotspotUser(): array
+    {
+        return $this->service()->GetHotspotUser();
+    }
 }
