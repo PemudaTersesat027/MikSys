@@ -127,21 +127,10 @@ export default function RouterPage({ routers = [] }) {
     `;
 
     return (
-        <AuthenticatedLayout
-            header={
-                <div>
-                    <h1 className="text-lg font-bold text-slate-900">
-                        Manage Router
-                    </h1>
-                    <p className="mt-1 text-sm text-slate-500">
-                        Kelola koneksi dan kredensial perangkat MikroTik.
-                    </p>
-                </div>
-            }
-        >
+        <AuthenticatedLayout>
             <Head title="Manage Router" />
 
-            <div className="space-y-6">
+            <div className="space-y-6 p-4">
                 {/* Heading */}
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div className="flex items-center gap-3">

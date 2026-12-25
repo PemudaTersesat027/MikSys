@@ -69,10 +69,10 @@ export default function HotspotProfilePage({ profiles = [] }) {
                                 <div className="rounded-lg bg-slate-50 p-3">
                                     <div className="flex items-center gap-2 text-xs text-slate-500">
                                         <Network size={14} />
-                                        Address List
+                                        Address Pool
                                     </div>
                                     <p className="mt-2 truncate text-sm font-semibold text-slate-800">
-                                        {profile["address-list"] || "None"}
+                                        {profile["address-pool"] || "None"}
                                     </p>
                                 </div>
                             </div>

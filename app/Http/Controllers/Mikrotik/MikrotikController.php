@@ -51,4 +51,9 @@ class MikrotikController extends Controller
         return $this->service()->GetHotspotsProfile();
 
     }
+
+    public function GetHotspotUser(): array
+    {
+        return $this->service()->GetHotspotUser();
+    }
 }
