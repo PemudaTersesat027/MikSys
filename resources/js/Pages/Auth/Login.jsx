@@ -161,6 +161,16 @@ export default function Login({ status, canResetPassword }) {
                             {processing ? 'Signing in...' : 'Sign in'}
                         </Button>
                     </form>
+
+                    <p className="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-500">
+                        Belum punya akun?{" "}
+                        <Link
+                            href={route('register')}
+                            className="font-semibold text-emerald-600 transition hover:text-emerald-700"
+                        >
+                            Daftar sekarang
+                        </Link>
+                    </p>
                 </CardContent>
             </Card>
         </GuestLayout>

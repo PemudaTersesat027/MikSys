@@ -47,7 +47,12 @@ const navigation = [
                 route: "admin.router.index",
                 available: true,
             },
-            { label: "Bandwidth", icon: Gauge },
+            {
+                label: "Bandwidth",
+                icon: Gauge,
+                route: "admin.bandwidth.index",
+                available: true,
+            },
         ],
     },
     {

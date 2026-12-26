@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 test('profile page is displayed', function () {
     $user = User::factory()->create();
@@ -52,6 +53,34 @@ test('email verification status is unchanged when the email address is unchanged
 
 test('user can delete their account', function () {
     $user = User::factory()->create();
+    $otherUser = User::factory()->create();
+    $router = $user->routers()->create([
+        'name' => 'Owned Router',
+        'host' => '192.0.2.1',
+        'username' => 'api-user',
+        'password' => 'encrypted-password',
+        'port' => 8728,
+    ]);
+
+    DB::table('sessions')->insert([
+        [
+            'id' => 'deleted-user-session',
+            'user_id' => $user->id,
+            'payload' => 'payload',
+            'last_activity' => now()->timestamp,
+        ],
+        [
+            'id' => 'other-user-session',
+            'user_id' => $otherUser->id,
+            'payload' => 'payload',
+            'last_activity' => now()->timestamp,
+        ],
+    ]);
+    DB::table('password_reset_tokens')->insert([
+        'email' => $user->email,
+        'token' => 'reset-token',
+        'created_at' => now(),
+    ]);
 
     $response = $this
         ->actingAs($user)
@@ -65,6 +94,11 @@ test('user can delete their account', function () {
 
     $this->assertGuest();
     $this->assertNull($user->fresh());
+    $this->assertDatabaseMissing('routers', ['id' => $router->id]);
+    $this->assertDatabaseMissing('sessions', ['id' => 'deleted-user-session']);
+    $this->assertDatabaseMissing('sessions', ['user_id' => $user->id]);
+    $this->assertDatabaseHas('sessions', ['id' => 'other-user-session']);
+    $this->assertDatabaseMissing('password_reset_tokens', ['email' => $user->email]);
 });
 
 test('correct password must be provided to delete account', function () {
