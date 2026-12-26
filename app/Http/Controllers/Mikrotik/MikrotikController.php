@@ -56,4 +56,19 @@ class MikrotikController extends Controller
     {
         return $this->service()->GetHotspotUser();
     }
+
+    public function GetPPPSecret(): array
+    {
+        return $this->service()->GetPPPSecret();
+    }
+
+    public function getPPPActive(): array
+    {
+        return $this->service()->GetPPPActive();
+    }
+
+    public function GetPPPProfile(): array
+    {
+        return $this->service()->GetPPPProfile();
+    }
 }

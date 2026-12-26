@@ -93,16 +93,16 @@ class MikrotikService
 
     public function GetPPPProfile()
     {
-        return $this->get('/ppp/profile/print')[0] ?? [];
+        return $this->get('/ppp/profile/print') ?? [];
     }
 
     public function GetPPPSecret()
     {
-        return $this->get('/ppp/secret/print')[0] ?? [];
+        return $this->get('/ppp/secret/print') ?? [];
     }
 
     public function GetPPPActive()
     {
-        return $this->get('/ppp/active/print')[0] ?? [];
+        return $this->get('/ppp/active/print') ?? [];
     }
 }
